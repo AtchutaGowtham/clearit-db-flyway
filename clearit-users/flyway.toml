@@ -1,0 +1,33 @@
+databaseType = "PostgreSql"
+id = "575cd416-2823-4ee2-8e2b-2eed8791b007"
+name = "clearit-users"
+
+[flyway]
+callbackLocations = [ "filesystem:callbacks" ]
+locations = [ "filesystem:migrations" ]
+mixed = true
+outOfOrder = true
+schemaModelLocation = "schema-model"
+validateMigrationNaming = true
+
+[flywayDesktop]
+enableMigrations = true
+developmentEnvironment = "development"
+shadowEnvironment = "shadow"
+
+  [flywayDesktop.generate]
+  undoScripts = false
+
+[redgateCompare]
+filterFile = "filter.rgf"
+
+[redgateCompare.postgresql.options.behavior]
+detectRenames = "identical-only"
+
+[redgateCompare.postgresql.options.ignores]
+ignoreNewlinesInTextObjects = "off"
+
+[environments.clearitUsersDB]
+url = "jdbc:postgresql://localhost:5432/clearit_users"
+schemas = [ "public" ]
+displayName = "clearit_users_admin"
